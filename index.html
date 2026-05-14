@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-mode="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Sabor Acessível: receitas culinárias com leitura em voz alta para pessoas com deficiência visual. Acessibilidade e inclusão na cozinha.">
+  <meta name="theme-color" content="#c07830">
+  <title>Sabor Acessível: Receitas com Leitura em Voz Alta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/algoliasearch@4.23.3/dist/algoliasearch-lite.umd.js"></script>
+</head>
+<body>
+  <div id="sr-announce" aria-live="assertive" aria-atomic="true"
+       style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a href="#" class="site-logo" aria-label="Sabor Acessível, página inicial">
+        <span class="site-logo__icon" aria-hidden="true">🍽️</span>
+        <span class="site-logo__text">Sabor Acessível</span>
+      </a>
+      <nav class="main-nav" role="navigation" aria-label="Menu principal">
+        <a href="#receitas">Receitas</a>
+        <a href="#sobre">Sobre</a>
+        <button class="mode-toggle" id="mode-toggle"
+                aria-label="Alternar entre modo normal e modo inclusão" aria-pressed="false">
+          <span class="mode-toggle__icon" id="mode-icon" aria-hidden="true">👁️</span>
+          <span id="mode-label">Modo Normal</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1 id="hero-title">Cozinha autônoma para quem não vê</h1>
+          <p>Ouça cada passo no seu tempo. Uma interface desenhada com contraste extremo, tipografia de alta legibilidade e controles por voz para dar total independência diante do fogão.</p>
+          <div class="hero-cta">
+            <a href="#receitas" class="btn btn-primary">Ver Receitas</a>
+            <button class="btn btn-secondary" id="hero-mode-btn">Ativar Modo Inclusão</button>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">🍳</div>
+      </div>
+    </section>
+
+    <section class="section" id="receitas" aria-labelledby="receitas-title">
+      <div class="section-inner">
+        <h2 class="section-title reveal" id="receitas-title">Nossas Receitas</h2>
+        <div class="categories reveal" role="toolbar" aria-label="Filtrar receitas por categoria">
+          <button class="category-btn active" data-category="Todas">Todas</button>
+          <button class="category-btn" data-category="Bolos">🍰 Bolos</button>
+          <button class="category-btn" data-category="Sopas">🍲 Sopas</button>
+          <button class="category-btn" data-category="Café da Manhã">🍳 Café da Manhã</button>
+          <button class="category-btn" data-category="Sobremesas">🍚 Sobremesas</button>
+          <button class="category-btn" data-category="Saladas">🥗 Saladas</button>
+          <button class="category-btn" data-category="Bebidas">🫖 Bebidas</button>
+        </div>
+        <div class="recipes-grid" id="recipe-grid" role="region" aria-label="Lista de receitas"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="sobre" aria-labelledby="sobre-title">
+      <div class="section-inner" style="max-width:800px;">
+        <h2 class="section-title reveal" id="sobre-title">Sobre o Sabor Acessível</h2>
+        <p class="reveal" style="margin-bottom:var(--s-lg); max-width:65ch;">
+          O Sabor Acessível nasceu da crença de que cozinhar é um ato de independência e afeto. Pessoas com deficiência visual merecem acesso completo ao prazer de preparar suas próprias receitas.
+        </p>
+        <p class="reveal" style="margin-bottom:var(--s-xl); max-width:65ch;">
+          Cada receita conta com <strong>leitura em voz alta</strong> e o <strong>Modo Inclusão</strong> ativa alto contraste, fontes maiores e bordas reforçadas para máxima legibilidade.
+        </p>
+        <div class="features-grid">
+          <div class="feature-item reveal stagger" style="--i:0">
+            <div class="feature-item__icon" aria-hidden="true">🔊</div>
+            <div class="feature-item__title">Leitura em Voz Alta</div>
+            <div class="feature-item__desc">Text-to-Speech nativo lê cada ingrediente e passo do preparo.</div>
+          </div>
+          <div class="feature-item reveal stagger" style="--i:1">
+            <div class="feature-item__icon" aria-hidden="true">🌗</div>
+            <div class="feature-item__title">Modo Inclusão</div>
+            <div class="feature-item__desc">Alto contraste com fundo escuro e fontes ampliadas.</div>
+          </div>
+          <div class="feature-item reveal stagger" style="--i:2">
+            <div class="feature-item__icon" aria-hidden="true">🔤</div>
+            <div class="feature-item__title">Atkinson Hyperlegible</div>
+            <div class="feature-item__desc">Fonte projetada pelo Braille Institute para máxima legibilidade.</div>
+          </div>
+          <div class="feature-item reveal stagger" style="--i:3">
+            <div class="feature-item__icon" aria-hidden="true">⌨️</div>
+            <div class="feature-item__title">Navegação por Teclado</div>
+            <div class="feature-item__desc">100% acessível via teclado com indicadores de foco visíveis.</div>
+          </div>
+          <div class="feature-item reveal stagger" style="--i:4">
+            <div class="feature-item__icon" aria-hidden="true">📱</div>
+            <div class="feature-item__title">Responsivo</div>
+            <div class="feature-item__desc">Funciona em celulares, tablets e computadores.</div>
+          </div>
+          <div class="feature-item reveal stagger" style="--i:5">
+            <div class="feature-item__icon" aria-hidden="true">♿</div>
+            <div class="feature-item__title">WCAG AAA</div>
+            <div class="feature-item__desc">Contraste e alvos de toque que atendem os padrões mais rigorosos.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="recipe-modal-backdrop" id="recipe-modal-backdrop"
+       role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="recipe-modal" id="recipe-modal-content"></div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>Sabor Acessível © 2025. Feito com ♥ para a inclusão.<br>
+    Projeto acadêmico: Acessibilidade Web. Prof. Fábio Freitas.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
